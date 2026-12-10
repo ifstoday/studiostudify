@@ -1,0 +1,15 @@
+{
+  "name": "Studio Studify",
+  "short_name": "Studify",
+  "description": "Pomodoro 30-5-30 focus space with notes, plan, ambient sounds and your playlist.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a1b13",
+  "theme_color": "#2a1b13",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
