@@ -109,19 +109,19 @@ summary{cursor:pointer}
 
 <main>
   <!-- KIRI -->
-  <aside class="panel" aria-label="Suara dan musik">
+  <aside class="panel" aria-label="Sound and music">
     <section>
-      <h2>Suara latar</h2>
+      <h2>ambience</h2>
       <div id="sounds"></div>
-      <p class="hint">Berulang terus sampai dimatikan. Bisa dinyalakan bersamaan.</p>
+      <p class="hint">It's looping. You can play it together.</p>
     </section>
     <section>
       <h2>Playlist</h2>
       <form class="row" id="plForm">
-        <input type="text" id="plUrl" placeholder="Tempel link Spotify atau YouTube" aria-label="Link playlist">
+        <input type="text" id="plUrl" placeholder="attach Spotify or YouTube link" aria-label="Link playlist">
         <button type="submit">Muat</button>
       </form>
-      <p class="hint" id="plMsg">Link playlist, album, atau video dari Spotify / YouTube.</p>
+      <p class="hint" id="plMsg">Playlist, Video Music link from Spotify / YouTube.</p>
       <div id="plBox"></div>
     </section>
   </aside>
@@ -129,50 +129,50 @@ summary{cursor:pointer}
   <!-- TENGAH -->
   <section class="center" aria-label="Timer pomodoro">
     <div class="chips">
-      <button class="chip" data-ph="focus" aria-pressed="true">Fokus <span id="dF">30</span> mnt</button>
-      <button class="chip" data-ph="break" aria-pressed="false">Istirahat <span id="dB">5</span> mnt</button>
+      <button class="chip" data-ph="focus" aria-pressed="true">Focus <span id="dF">30</span> min</button>
+      <button class="chip" data-ph="break" aria-pressed="false">Break <span id="dB">5</span> min</button>
     </div>
     <div class="ring">
       <svg viewBox="0 0 260 260" aria-hidden="true"><circle class="trk" cx="130" cy="130" r="118"/><circle class="arc" id="arc" cx="130" cy="130" r="118"/></svg>
-      <div class="face"><div id="time" role="timer">30:00</div><div id="phaseLbl">Waktunya fokus</div></div>
+      <div class="face"><div id="time" role="timer">30:00</div><div id="phaseLbl">Time to fokus</div></div>
     </div>
     <div class="ctrl">
-      <button class="main" id="go">Mulai</button>
-      <button id="reset">Ulangi</button>
-      <button id="skip">Lewati</button>
+      <button class="main" id="go">Start</button>
+      <button id="reset">Reset</button>
+      <button id="skip">Skip</button>
     </div>
-    <p class="cycle">Pola 30 – 5 – 30 menit &nbsp;|&nbsp; Sesi fokus selesai: <b id="done">0</b></p>
+    <p class="cycle">Cycle 30 – 5 – 30 minutes &nbsp;|&nbsp; Finish: <b id="done">0</b></p>
     <details>
-      <summary>Atur durasi</summary>
+      <summary>Set duration</summary>
       <div class="dur">
-        <label>Fokus <input type="number" id="inF" min="1" max="120"> mnt</label>
-        <label>Istirahat <input type="number" id="inB" min="1" max="60"> mnt</label>
+        <label>Focus <input type="number" id="inF" min="1" max="120"> min</label>
+        <label>Rest <input type="number" id="inB" min="1" max="60"> min</label>
       </div>
     </details>
     <div class="extras">
-      <label class="sw"><input type="checkbox" id="wake" checked> Layar tetap menyala saat timer jalan</label>
-      <button class="tool" id="fs">Layar penuh</button>
+      <label class="sw"><input type="checkbox" id="wake" checked> Stay awake while timer runs</label>
+      <button class="tool" id="fs">Full Screen</button>
       <p class="note-s" id="wakeNote"></p>
     </div>
   </section>
 
   <!-- KANAN -->
-  <aside class="panel" aria-label="Catatan dan tampilan">
+  <aside class="panel" aria-label="Notes and appearance">
     <section>
       <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-tab="notes">Catatan</button>
-        <button role="tab" aria-selected="false" data-tab="plan">Rencana</button>
+        <button role="tab" aria-selected="true" data-tab="notes">Notes</button>
+        <button role="tab" aria-selected="false" data-tab="plan">Plan</button>
       </div>
-      <div id="tNotes"><textarea id="note" placeholder="Tulis catatan bebas di sini. Tersimpan otomatis di perangkat ini."></textarea></div>
+      <div id="tNotes"><textarea id="note" placeholder="Write your notes here. Saved automatically on this device"></textarea></div>
       <div id="tPlan" hidden>
-        <form class="row" id="todoForm"><input type="text" id="todoIn" placeholder="Target belajar hari ini" aria-label="Tambah rencana"><button type="submit">Tambah</button></form>
+        <form class="row" id="todoForm"><input type="text" id="todoIn" placeholder="Today's goal" aria-label="Add plan"><button type="submit">Add</button></form>
         <ul class="todo" id="todoList"></ul>
       </div>
     </section>
     <section>
-      <h2>Latar belakang</h2>
+      <h2>Background</h2>
       <div class="themes" id="themes"></div>
-      <div class="lbl"><label for="tr">Transparansi panel</label><span id="trV">45%</span></div>
+      <div class="lbl"><label for="tr">Panel transparent</label><span id="trV">45%</span></div>
       <input type="range" id="tr" min="0" max="90" step="1" value="45">
     </section>
   </aside>
@@ -185,7 +185,7 @@ const store={
   set(k,v){try{localStorage.setItem('sts_'+k,JSON.stringify(v));return true}catch(e){return false}}
 };
 
-/* ---------- Jam & tanggal (mengikuti zona waktu perangkat) ---------- */
+/* ---------- Time & date (following device's timezone) ---------- */
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
 function tickClock(){
   const d=new Date();
@@ -237,14 +237,14 @@ const SOUNDS=[
    link(src('brown',r),F('lowpass',500),G(.6),o);
    every(.02,.09,()=>burst(o,{f:1800+Math.random()*4500,q:2.5,pk:.04+Math.random()*.1,at:.002,dc:.015+Math.random()*.03}),r);
  }},
- {id:'library',n:'Perpustakaan',e:'📚',v:.8,file:'audio/library_sound.mp3',fn(o,r){
+ {id:'library',n:'Library',e:'📚',v:.8,file:'audio/library_sound.mp3',fn(o,r){
    link(src('brown',r),F('lowpass',260),G(.55),o);
    link(src('white',r),F('bandpass',900,.5),G(.025),o);
    every(6,14,()=>{burst(o,{f:3200,q:.8,pk:.16,at:.04,dc:.3,to:1400});setTimeout(()=>burst(o,{f:2500,q:.8,pk:.07,at:.02,dc:.15}),260)},r);
    every(9,22,()=>{for(let i=0;i<9;i++)setTimeout(()=>burst(o,{f:3800+Math.random()*1800,q:3,pk:.04,at:.004,dc:.05}),i*85)},r);
    every(14,32,()=>burst(o,{type:'lowpass',f:180,pk:.3,at:.02,dc:.35,kind:'brown'}),r);
  }},
- {id:'cafe',n:'Kafe',e:'☕',v:.8,file:'audio/cafe_sound.mp3',fn(o,r){
+ {id:'cafe',n:'cafe',e:'☕',v:.8,file:'audio/cafe_sound.mp3',fn(o,r){
    [[420,.09],[800,.08],[1300,.05],[2100,.025]].forEach(([f,a])=>{
      const g=G(a),l=ctx.createOscillator(),lg=G(a*.7);
      l.frequency.value=.07+Math.random()*.25;
