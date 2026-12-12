@@ -1,6 +1,6 @@
 /* Studio Studify service worker.
    Ganti nomor versi V setiap kali kamu mengubah file yang di-cache supaya pengguna dapat versi terbaru. */
-const V='studify-v1';
+const V='studify-v4';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 const AUDIO=['audio/rain_sound.mp3','audio/library_sound.mp3','audio/cafe_sound.mp3'];
 
