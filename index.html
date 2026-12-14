@@ -1543,10 +1543,10 @@ $('#calToday').onclick=()=>{calSel=dayKey();calM=new Date();calM.setDate(1);draw
 /* ---------- Pamit: "Done for today" + peringatan saat menutup ---------- */
 $('#doneBtn').onclick=()=>{
   const t=hist[dayKey()]||{s:0,m:0},n=(prof.name||'').trim();
-  $('#byeT').textContent='Thank you for surviving studying today'+(n?', '+n:'')+'!';
+  $('#byeT').textContent='Thank you for trying and working hard today! You did it well!'+(n?', '+n:'')+'!';
   $('#byeS').textContent=t.s?'Today you focused for '+fmtMin(t.m)+' across '+t.s+' session'+(t.s>1?'s':'')+'.':'Showing up today already counts.';
   $('#byeM').textContent='Now go stay alive: drink some water, eat something, and get some rest. 💛';
-  $('#byeW').hidden=!running;$('#byeClose').hidden=false;$('#byeKeep').textContent='Keep studying';
+  $('#byeW').hidden=!running;$('#byeClose').hidden=false;$('#byeKeep').textContent='Stay here';
   $('#bye').showModal();
 };
 $('#byeKeep').onclick=()=>{if($('#byeClose').hidden)location.reload();else $('#bye').close()};
@@ -1566,7 +1566,7 @@ $('#byeClose').onclick=async()=>{
 addEventListener('beforeunload',e=>{if(running){e.preventDefault();e.returnValue=''}});
 
 /* ---------- Profil (opsional, disimpan di perangkat) ---------- */
-const EMO=['📚','🎧','☕','🌙','🦊','🐱','🐼','🌿','✨','🍀','🔥','🎓'];
+const EMO=['📚','🎧','☕','🌙','🦊','🐱','⭐','🐰','✨','🍀','🔥','🎓'];
 function saveProf(){store.set('profile',prof)}
 function drawProfile(){
   const a=$('#meBtn'),n=(prof.name||'').trim(),photo=(prof.av||'').startsWith('data:');
